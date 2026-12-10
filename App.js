@@ -3,7 +3,8 @@ import { StatusBar } from 'expo-status-bar';
 // import { StartScreen } from './src/screens/StartScreen';
 //import { HomeScreen } from './src/screens/HomeScreen';
 //import { ProductScreen } from './src/screens/ProductScreen';
-import { ProductDetailScreen } from './src/screens/ProductDetailScreen'
+//import { ProductDetailScreen } from './src/screens/ProductDetailScreen'
+import { LoginScreen } from './src/screens/LoginScreen';
 import { colors } from './src/themes/colors';
 
 export default function App() {
@@ -13,7 +14,8 @@ export default function App() {
             {/* <StartScreen /> */}
             {/* <HomeScreen /> */}
             {/* <ProductScreen /> */}
-            <ProductDetailScreen />
+            {/* <ProductDetailScreen /> */}
+            <LoginScreen />
         </View>
     );
 }
