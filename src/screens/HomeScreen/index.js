@@ -12,7 +12,11 @@ import brBurgerLogo from "../../assets/images/BRsBurguer.png"
 import hanaLogo from "../../assets/images/Hana.png"
 import { styles } from "./style"
 
-export const HomeScreen = () => {
+export const HomeScreen = ({ navigation }) => {
+    const goToProducts = (category = "Todos") => {
+        navigation.navigate("Products", { category })
+    }
+
     return (
         <ScrollView
             style={styles.container}
@@ -34,28 +38,47 @@ export const HomeScreen = () => {
                     description="Um clássico cheio de sabor, perfeito para quem ama a crocância do bacon com a cremosidade do cheddar!"
                     price="R$ 29,90"
                     image={burger}
+                    onPress={() => navigation.navigate("ProductDetail")}
                 />
                 <PromoCard
                     title="Suco Natural"
                     description="Suco natural da fruta, refrescante e cremoso. Uma explosão de sabor tropical."
                     price="R$ 12,90"
                     image={suco}
+                    onPress={() => goToProducts("Bebidas")}
                 />
                 <PromoCard
                     title="Frango Crispy"
                     description="Filé de frango empanado super crocante, queijo cheddar, alface americana, tomate e maionese temperada."
                     price="R$ 26,90"
                     image={frango}
+                    onPress={() => goToProducts("Combos")}
                 />
             </ScrollView>
 
             <Text style={styles.sectionTitle}>Categorias</Text>
 
             <View style={styles.categoriesRow}>
-                <CategoryItem iconName="hamburger" label="Lanches" />
-                <CategoryItem iconName="food" label="Combos" />
-                <CategoryItem iconName="cup" label="Bebidas" />
-                <CategoryItem iconName="ice-cream" label="Sobremesas" />
+                <CategoryItem
+                    iconName="hamburger"
+                    label="Lanches"
+                    onPress={() => goToProducts("Lanches")}
+                />
+                <CategoryItem
+                    iconName="food"
+                    label="Combos"
+                    onPress={() => goToProducts("Combos")}
+                />
+                <CategoryItem
+                    iconName="cup"
+                    label="Bebidas"
+                    onPress={() => goToProducts("Bebidas")}
+                />
+                <CategoryItem
+                    iconName="ice-cream"
+                    label="Sobremesas"
+                    onPress={() => goToProducts("Todos")}
+                />
             </View>
 
             <Text style={styles.sectionTitle}>Restaurantes</Text>
@@ -68,6 +91,7 @@ export const HomeScreen = () => {
                     deliveryFee="Grátis"
                     rating="4.9"
                     logo={hermonLogo}
+                    onPress={() => goToProducts("Todos")}
                 />
                 <RestaurantCard
                     name="Botânico Grill"
@@ -76,6 +100,7 @@ export const HomeScreen = () => {
                     deliveryFee="R$ 5,90"
                     rating="4.8"
                     logo={botanicoGrillLogo}
+                    onPress={() => goToProducts("Todos")}
                 />
                 <RestaurantCard
                     name="BRBurger"
@@ -84,6 +109,7 @@ export const HomeScreen = () => {
                     deliveryFee="Grátis"
                     rating="4.9"
                     logo={brBurgerLogo}
+                    onPress={() => goToProducts("Lanches")}
                 />
                 <RestaurantCard
                     name="Hana"
@@ -92,6 +118,7 @@ export const HomeScreen = () => {
                     deliveryFee="R$ 6,50"
                     rating="4.8"
                     logo={hanaLogo}
+                    onPress={() => goToProducts("Combos")}
                 />
             </View>
         </ScrollView>

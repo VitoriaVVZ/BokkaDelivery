@@ -18,7 +18,7 @@ const extrasData = [
     { id: "4", name: "Molho especial da casa (pote)", price: 3.0 },
 ];
 
-export function ProductDetailScreen({ onBack, onAddToCart }) {
+export function ProductDetailScreen({ navigation }) {
     const [isFavorite, setIsFavorite] = useState(false);
     const [selectedExtras, setSelectedExtras] = useState([]);
 
@@ -49,7 +49,7 @@ export function ProductDetailScreen({ onBack, onAddToCart }) {
                     <TouchableOpacity
                         style={styles.iconButton}
                         activeOpacity={0.7}
-                        onPress={onBack}
+                        onPress={() => navigation.goBack()}
                     >
                         <Feather name="arrow-left" size={22} color={colors.colorWhite} />
                     </TouchableOpacity>
@@ -162,9 +162,7 @@ export function ProductDetailScreen({ onBack, onAddToCart }) {
             <View style={styles.footer}>
                 <ButtonPrimary
                     title={`Adicionar ${formatBRL(totalPrice)}`}
-                    onPress={() =>
-                        onAddToCart && onAddToCart({ totalPrice, selectedExtras })
-                    }
+                    onPress={() => navigation.navigate("Home")}
                 />
             </View>
         </View>

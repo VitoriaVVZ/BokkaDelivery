@@ -4,7 +4,7 @@ import { colors } from "../../themes/colors"
 export const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: colors.colorBackground,
+        backgroundColor: colors.colorBgDark,
         justifyContent: "center",
         paddingHorizontal: 24,
     },

@@ -11,7 +11,7 @@ import { colors } from "../../themes/colors";
 import { ButtonPrimary } from "../../components/ButtonPrimary";
 import { styles } from "./style";
 
-export function LoginScreen({ onBack, onRegister, onGoToLogin }) {
+export function LoginScreen({ navigation }) {
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
@@ -26,7 +26,7 @@ export function LoginScreen({ onBack, onRegister, onGoToLogin }) {
                 <TouchableOpacity
                     style={styles.backButton}
                     activeOpacity={0.7}
-                    onPress={onBack}
+                    onPress={() => navigation.goBack()}
                 >
                     <Feather name="arrow-left" size={20} color={colors.colorWhite} />
                 </TouchableOpacity>
@@ -181,22 +181,15 @@ export function LoginScreen({ onBack, onRegister, onGoToLogin }) {
 
                     <ButtonPrimary
                         title="Cadastrar"
-                        onPress={() =>
-                            onRegister &&
-                            onRegister({
-                                fullName,
-                                email,
-                                phone,
-                                password,
-                                confirmPassword,
-                                acceptedTerms,
-                            })
-                        }
+                        onPress={() => navigation.navigate("Home")}
                     />
 
                     <View style={styles.footerRow}>
                         <Text style={styles.footerText}>Já tem uma conta?</Text>
-                        <TouchableOpacity activeOpacity={0.7} onPress={onGoToLogin}>
+                        <TouchableOpacity
+                            activeOpacity={0.7}
+                            onPress={() => navigation.navigate("Start")}
+                        >
                             <Text style={styles.footerLink}>Entrar</Text>
                         </TouchableOpacity>
                     </View>

@@ -6,12 +6,12 @@ import { colors } from "../../themes/colors"
 import logo from "../../assets/images/BokkaLogo.png"
 import { styles } from "./style"
 
-export const StartScreen = () => {
+export const StartScreen = ({ navigation }) => {
     const [email, setEmail] = useState("")
     const [senha, setSenha] = useState("")
 
     function handleLogin() {
-        console.log(email, senha)
+        navigation.navigate("Home")
     }
 
     return (
@@ -56,7 +56,7 @@ export const StartScreen = () => {
 
             <View style={styles.footer}>
                 <Text style={styles.footerText}>Não tem uma conta? </Text>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => navigation.navigate("Login")}>
                     <Text style={styles.registerText}>Cadastre-se</Text>
                 </TouchableOpacity>
             </View>

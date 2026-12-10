@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     View,
     Text,
@@ -88,9 +88,16 @@ const productsData = [
     },
 ];
 
-export function ProductScreen({ onBack }) {
+export function ProductScreen({ navigation, route }) {
+    const initialCategory = route?.params?.category || "Todos";
     const [search, setSearch] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState("Todos");
+    const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+
+    useEffect(() => {
+        if (route?.params?.category) {
+            setSelectedCategory(route.params.category);
+        }
+    }, [route?.params?.category]);
 
     const filteredProducts = productsData.filter((item) => {
         const matchesCategory =
@@ -110,7 +117,7 @@ export function ProductScreen({ onBack }) {
                 <TouchableOpacity
                     style={styles.backButton}
                     activeOpacity={0.7}
-                    onPress={onBack}
+                    onPress={() => navigation.goBack()}
                 >
                     <Feather name="arrow-left" size={22} color={colors.colorWhite} />
                 </TouchableOpacity>
@@ -179,8 +186,8 @@ export function ProductScreen({ onBack }) {
                             detail={item.detail}
                             price={item.price}
                             image={item.image}
-                            onAdd={() => console.log("Adicionado:", item.name)}
-                            onPress={() => console.log("Detalhes:", item.name)}
+                            onAdd={() => navigation.navigate("ProductDetail")}
+                            onPress={() => navigation.navigate("ProductDetail")}
                         />
                     ))}
 
