@@ -2,7 +2,8 @@ import { StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 // import { StartScreen } from './src/screens/StartScreen';
 //import { HomeScreen } from './src/screens/HomeScreen';
-import { ProductScreen } from './src/screens/ProductScreen';
+//import { ProductScreen } from './src/screens/ProductScreen';
+import { ProductDetailScreen } from './src/screens/ProductDetailScreen'
 import { colors } from './src/themes/colors';
 
 export default function App() {
@@ -11,7 +12,8 @@ export default function App() {
             <StatusBar style="light" />
             {/* <StartScreen /> */}
             {/* <HomeScreen /> */}
-            <ProductScreen />
+            {/* <ProductScreen /> */}
+            <ProductDetailScreen />
         </View>
     );
 }
