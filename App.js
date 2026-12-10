@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 // import { StartScreen } from './src/screens/StartScreen';
-import { NovaTela } from './src/screens/NovaTela'; // <- importe a nova tela aqui
+import { HomeScreen } from './src/screens/HomeScreen';
 import { colors } from './src/themes/colors';
 
 export default function App() {
@@ -9,7 +9,7 @@ export default function App() {
         <View style={styles.container}>
             <StatusBar style="light" />
             {/* <StartScreen /> */}
-            <NovaTela />
+            <HomeScreen />
         </View>
     );
 }
