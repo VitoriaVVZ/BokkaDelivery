@@ -7,7 +7,7 @@ Aplicação mobile de delivery de lanches desenvolvida em **React Native** com *
 ## Ecrãs e Funcionalidades
 
 * **Ecrã Inicial (`StartScreen`)**: Autenticação de utilizadores com campos de e-mail e palavra-passe, recuperação de acesso e redirecionamento para registo.
-* **Criar Conta (`LoginScreen`)**: Formulário completo de cadastro (nome, e-mail, telemóvel/WhatsApp, palavra-passe com visualização opcional e aceitação de termos).
+* **Criar Conta (`LoginScreen`)**: Formulário completo de cadastro (nome, e-mail, telefone/WhatsApp, palavra-passe com visualização opcional e aceitação de termos).
 * **Início (`HomeScreen`)**: Exibição de morada de entrega, carrossel horizontal de promoções, filtro rápido por categorias e grelha de restaurantes parceiros com avaliação, tempo e taxa de entrega.
 * **Catálogo de Produtos (`ProductScreen`)**: Pesquisa em tempo real por produto ou restaurante, filtros dinâmicos por categoria (*Todos, Lanches, Pizzas, Combos, Bebidas*) e grelha de itens.
 * **Detalhes do Produto (`ProductDetailScreen`)**: Visualização do lanche, avaliação, descrição completa, seleção interativa de adicionais com cálculo automático do valor total e opção de favoritar.
